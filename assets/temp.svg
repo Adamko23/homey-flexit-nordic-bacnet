@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+	<!-- Thermometer icon -->
+	<path d="M12 22c-2.21 0-4-1.79-4-4 0-1.38.7-2.6 1.76-3.32L10 6c0-1.1.9-2 2-2s2 .9 2 2l-.24 8.68C14.8 15.4 16 16.62 16 18c0 2.21-1.79 4-4 4z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+	<circle cx="12" cy="18" r="2" fill="currentColor"/>
+	<line x1="12" y1="16" x2="12" y2="9" stroke="currentColor" stroke-width="1.5"/>
+</svg>

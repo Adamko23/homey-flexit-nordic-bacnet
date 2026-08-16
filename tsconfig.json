@@ -1,0 +1,10 @@
+{
+  "extends": "@tsconfig/node16/tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "outDir": "./.homeybuild",
+    "types": ["homey-apps-sdk-v3-types", "node"]
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules", ".homeybuild"]
+}

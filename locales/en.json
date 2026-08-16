@@ -1,0 +1,15 @@
+{
+    "pair": {
+        "title": "Add Flexit Nordic",
+        "intro": "Enter the IP address of your Flexit Nordic CL3 unit.",
+        "address": "IP Address",
+        "search": "Auto-discover Device",
+        "connect": "Connect & Add",
+        "searching": "Searching for devices...",
+        "found": "Found device at __ip__",
+        "not_found": "No devices found. Please enter IP manually.",
+        "connecting": "Verifying connection...",
+        "port": "BACnet Port (UDP)",
+        "deviceId": "Device ID (Optional)"
+    }
+}

@@ -1,0 +1,670 @@
+{
+    "id": "com.flexit.bacnet",
+    "sdk": 3,
+    "name": {
+        "en": "Flexit Nordic BACnet",
+        "sk": "Flexit Nordic BACnet"
+    },
+    "description": {
+        "en": "Control Flexit Nordic CL3 ventilation units via BACnet",
+        "sk": "Ovládanie vetracích jednotiek Flexit Nordic CL3 cez BACnet"
+    },
+    "category": "climate",
+    "compatibility": ">=5.0.0",
+    "platforms": [
+        "local"
+    ],
+    "author": {
+        "name": "Adamko"
+    },
+    "contributors": {
+        "developers": [
+            {
+                "name": "Adamko"
+            }
+        ]
+    },
+    "images": {
+        "small": "/assets/images/small.png",
+        "large": "/assets/images/large.png"
+    },
+    "icon": "/assets/icon.svg",
+    "version": "1.6.3",
+    "brandColor": "#005691",
+    "api": {
+        "getDiagnostics": {
+            "method": "GET",
+            "path": "/diagnostics"
+        },
+        "clearDiagnostics": {
+            "method": "DELETE",
+            "path": "/diagnostics"
+        }
+    },
+    "flow": {
+        "actions": [
+            {
+                "id": "set_ventilation_mode",
+                "title": {
+                    "en": "Set ventilation mode",
+                    "sk": "Nastaviť režim vetrania"
+                },
+                "titleFormatted": {
+                    "en": "Set ventilation mode to [[mode]]",
+                    "sk": "Nastaviť režim vetrania na [[mode]]"
+                },
+                "args": [
+                    {
+                        "type": "device",
+                        "name": "device",
+                        "filter": "driver_id=flexit_nordic"
+                    },
+                    {
+                        "type": "dropdown",
+                        "name": "mode",
+                        "title": {
+                            "en": "Mode",
+                            "sk": "Režim"
+                        },
+                        "values": [
+                            {
+                                "id": "away",
+                                "label": {
+                                    "en": "Away",
+                                    "sk": "Neprítomnosť"
+                                }
+                            },
+                            {
+                                "id": "home",
+                                "label": {
+                                    "en": "Home",
+                                    "sk": "Doma"
+                                }
+                            },
+                            {
+                                "id": "high",
+                                "label": {
+                                    "en": "High",
+                                    "sk": "Vysoký výkon"
+                                }
+                            },
+                            {
+                                "id": "cooker_hood",
+                                "label": {
+                                    "en": "Cooker Hood",
+                                    "sk": "Digestor"
+                                }
+                            },
+                            {
+                                "id": "fireplace",
+                                "label": {
+                                    "en": "Fireplace",
+                                    "sk": "Krb"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "triggers": [
+            {
+                "id": "ventilation_mode_changed",
+                "title": {
+                    "en": "Ventilation mode changed",
+                    "sk": "Režim vetrania sa zmenil"
+                },
+                "tokens": [
+                    {
+                        "name": "mode",
+                        "type": "string",
+                        "title": {
+                            "en": "Mode",
+                            "sk": "Režim"
+                        },
+                        "example": {
+                            "en": "home",
+                            "sk": "home"
+                        }
+                    }
+                ],
+                "args": [
+                    {
+                        "type": "device",
+                        "name": "device",
+                        "filter": "driver_id=flexit_nordic"
+                    }
+                ]
+            }
+        ],
+        "conditions": [
+            {
+                "id": "ventilation_mode_is",
+                "title": {
+                    "en": "Ventilation mode !{{is|is not}}",
+                    "sk": "Režim vetrania !{{je|nie je}}"
+                },
+                "titleFormatted": {
+                    "en": "Ventilation mode !{{is|is not}} [[mode]]",
+                    "sk": "Režim vetrania !{{je|nie je}} [[mode]]"
+                },
+                "args": [
+                    {
+                        "type": "device",
+                        "name": "device",
+                        "filter": "driver_id=flexit_nordic"
+                    },
+                    {
+                        "type": "dropdown",
+                        "name": "mode",
+                        "title": {
+                            "en": "Mode",
+                            "sk": "Režim"
+                        },
+                        "values": [
+                            {
+                                "id": "away",
+                                "label": {
+                                    "en": "Away",
+                                    "sk": "Neprítomnosť"
+                                }
+                            },
+                            {
+                                "id": "home",
+                                "label": {
+                                    "en": "Home",
+                                    "sk": "Doma"
+                                }
+                            },
+                            {
+                                "id": "high",
+                                "label": {
+                                    "en": "High",
+                                    "sk": "Vysoký výkon"
+                                }
+                            },
+                            {
+                                "id": "cooker_hood",
+                                "label": {
+                                    "en": "Cooker Hood",
+                                    "sk": "Digestor"
+                                }
+                            },
+                            {
+                                "id": "fireplace",
+                                "label": {
+                                    "en": "Fireplace",
+                                    "sk": "Krb"
+                                }
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    },
+    "capabilities": {
+        "flexit_mode": {
+            "type": "enum",
+            "title": {
+                "en": "Ventilation Mode",
+                "sk": "Režim vetrania"
+            },
+            "values": [
+                {
+                    "id": "away",
+                    "title": {
+                        "en": "Away",
+                        "sk": "Neprítomnosť"
+                    }
+                },
+                {
+                    "id": "home",
+                    "title": {
+                        "en": "Home",
+                        "sk": "Doma"
+                    }
+                },
+                {
+                    "id": "high",
+                    "title": {
+                        "en": "High",
+                        "sk": "Vysoký výkon"
+                    }
+                },
+                {
+                    "id": "cooker_hood",
+                    "title": {
+                        "en": "Cooker Hood",
+                        "sk": "Digestor"
+                    }
+                },
+                {
+                    "id": "fireplace",
+                    "title": {
+                        "en": "Fireplace",
+                        "sk": "Krb"
+                    }
+                }
+            ],
+            "uiComponent": "picker",
+            "getable": true,
+            "setable": true,
+            "icon": "/assets/mode.svg"
+        },
+        "flexit_activity_connection": {
+            "type": "boolean",
+            "title": {
+                "en": "BACnet connection",
+                "sk": "BACnet spojenie"
+            },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": {
+                "en": "BACnet connection restored",
+                "sk": "BACnet spojenie obnovené"
+            },
+            "insightsTitleFalse": {
+                "en": "BACnet connection lost",
+                "sk": "BACnet spojenie prerušené"
+            }
+        },
+        "flexit_activity_away_homey_flow": {
+            "type": "boolean",
+            "title": { "en": "Away by Homey Flow", "sk": "Neprítomnosť cez Homey Flow" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Away (Homey Flow)", "sk": "Program → Neprítomnosť (Homey Flow)" },
+            "insightsTitleFalse": { "en": "Program → Away (Homey Flow)", "sk": "Program → Neprítomnosť (Homey Flow)" }
+        },
+        "flexit_activity_away_homey_control": {
+            "type": "boolean",
+            "title": { "en": "Away by Homey control", "sk": "Neprítomnosť cez Homey ovládanie" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Away (Homey control)", "sk": "Program → Neprítomnosť (Homey ovládanie)" },
+            "insightsTitleFalse": { "en": "Program → Away (Homey control)", "sk": "Program → Neprítomnosť (Homey ovládanie)" }
+        },
+        "flexit_activity_away_external": {
+            "type": "boolean",
+            "title": { "en": "Away externally", "sk": "Neprítomnosť cez Flexit/externe" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Away (Flexit/external)", "sk": "Program → Neprítomnosť (Flexit/externe)" },
+            "insightsTitleFalse": { "en": "Program → Away (Flexit/external)", "sk": "Program → Neprítomnosť (Flexit/externe)" }
+        },
+        "flexit_activity_home_homey_flow": {
+            "type": "boolean",
+            "title": { "en": "Home by Homey Flow", "sk": "Doma cez Homey Flow" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Home (Homey Flow)", "sk": "Program → Doma (Homey Flow)" },
+            "insightsTitleFalse": { "en": "Program → Home (Homey Flow)", "sk": "Program → Doma (Homey Flow)" }
+        },
+        "flexit_activity_home_homey_control": {
+            "type": "boolean",
+            "title": { "en": "Home by Homey control", "sk": "Doma cez Homey ovládanie" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Home (Homey control)", "sk": "Program → Doma (Homey ovládanie)" },
+            "insightsTitleFalse": { "en": "Program → Home (Homey control)", "sk": "Program → Doma (Homey ovládanie)" }
+        },
+        "flexit_activity_home_external": {
+            "type": "boolean",
+            "title": { "en": "Home externally", "sk": "Doma cez Flexit/externe" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Home (Flexit/external)", "sk": "Program → Doma (Flexit/externe)" },
+            "insightsTitleFalse": { "en": "Program → Home (Flexit/external)", "sk": "Program → Doma (Flexit/externe)" }
+        },
+        "flexit_activity_high_homey_flow": {
+            "type": "boolean",
+            "title": { "en": "High by Homey Flow", "sk": "Vysoký výkon cez Homey Flow" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → High (Homey Flow)", "sk": "Program → Vysoký výkon (Homey Flow)" },
+            "insightsTitleFalse": { "en": "Program → High (Homey Flow)", "sk": "Program → Vysoký výkon (Homey Flow)" }
+        },
+        "flexit_activity_high_homey_control": {
+            "type": "boolean",
+            "title": { "en": "High by Homey control", "sk": "Vysoký výkon cez Homey ovládanie" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → High (Homey control)", "sk": "Program → Vysoký výkon (Homey ovládanie)" },
+            "insightsTitleFalse": { "en": "Program → High (Homey control)", "sk": "Program → Vysoký výkon (Homey ovládanie)" }
+        },
+        "flexit_activity_high_external": {
+            "type": "boolean",
+            "title": { "en": "High externally", "sk": "Vysoký výkon cez Flexit/externe" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → High (Flexit/external)", "sk": "Program → Vysoký výkon (Flexit/externe)" },
+            "insightsTitleFalse": { "en": "Program → High (Flexit/external)", "sk": "Program → Vysoký výkon (Flexit/externe)" }
+        },
+        "flexit_activity_cooker_hood_homey_flow": {
+            "type": "boolean",
+            "title": { "en": "Cooker Hood by Homey Flow", "sk": "Digestor cez Homey Flow" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Cooker Hood (Homey Flow)", "sk": "Program → Digestor (Homey Flow)" },
+            "insightsTitleFalse": { "en": "Program → Cooker Hood (Homey Flow)", "sk": "Program → Digestor (Homey Flow)" }
+        },
+        "flexit_activity_cooker_hood_homey_control": {
+            "type": "boolean",
+            "title": { "en": "Cooker Hood by Homey control", "sk": "Digestor cez Homey ovládanie" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Cooker Hood (Homey control)", "sk": "Program → Digestor (Homey ovládanie)" },
+            "insightsTitleFalse": { "en": "Program → Cooker Hood (Homey control)", "sk": "Program → Digestor (Homey ovládanie)" }
+        },
+        "flexit_activity_cooker_hood_external": {
+            "type": "boolean",
+            "title": { "en": "Cooker Hood externally", "sk": "Digestor cez Flexit/externe" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Cooker Hood (Flexit/external)", "sk": "Program → Digestor (Flexit/externe)" },
+            "insightsTitleFalse": { "en": "Program → Cooker Hood (Flexit/external)", "sk": "Program → Digestor (Flexit/externe)" }
+        },
+        "flexit_activity_fireplace_homey_flow": {
+            "type": "boolean",
+            "title": { "en": "Fireplace by Homey Flow", "sk": "Krb cez Homey Flow" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Fireplace (Homey Flow)", "sk": "Program → Krb (Homey Flow)" },
+            "insightsTitleFalse": { "en": "Program → Fireplace (Homey Flow)", "sk": "Program → Krb (Homey Flow)" }
+        },
+        "flexit_activity_fireplace_homey_control": {
+            "type": "boolean",
+            "title": { "en": "Fireplace by Homey control", "sk": "Krb cez Homey ovládanie" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Fireplace (Homey control)", "sk": "Program → Krb (Homey ovládanie)" },
+            "insightsTitleFalse": { "en": "Program → Fireplace (Homey control)", "sk": "Program → Krb (Homey ovládanie)" }
+        },
+        "flexit_activity_fireplace_external": {
+            "type": "boolean",
+            "title": { "en": "Fireplace externally", "sk": "Krb cez Flexit/externe" },
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": true,
+            "insightsTitleTrue": { "en": "Program → Fireplace (Flexit/external)", "sk": "Program → Krb (Flexit/externe)" },
+            "insightsTitleFalse": { "en": "Program → Fireplace (Flexit/external)", "sk": "Program → Krb (Flexit/externe)" }
+        },
+        "temp_supply": {
+            "type": "number",
+            "title": {
+                "en": "Supply Air",
+                "sk": "Prívodný vzduch"
+            },
+            "units": "°C",
+            "getable": true,
+            "setable": false,
+            "uiComponent": "sensor",
+            "icon": "/assets/temp.svg",
+            "insights": true
+        },
+        "temp_extract": {
+            "type": "number",
+            "title": {
+                "en": "Extract Air",
+                "sk": "Odťahový vzduch"
+            },
+            "units": "°C",
+            "getable": true,
+            "setable": false,
+            "uiComponent": "sensor",
+            "icon": "/assets/temp.svg",
+            "insights": true
+        },
+        "temp_exhaust": {
+            "type": "number",
+            "title": {
+                "en": "Exhaust Air",
+                "sk": "Výfukový vzduch"
+            },
+            "units": "°C",
+            "getable": true,
+            "setable": false,
+            "uiComponent": "sensor",
+            "icon": "/assets/temp.svg",
+            "insights": true
+        },
+        "temp_outdoor": {
+            "type": "number",
+            "title": {
+                "en": "Outdoor",
+                "sk": "Vonkajšia"
+            },
+            "units": "°C",
+            "getable": true,
+            "setable": false,
+            "uiComponent": "sensor",
+            "icon": "/assets/temp.svg",
+            "insights": true
+        },
+        "fan_speed_supply": {
+            "type": "number",
+            "title": {
+                "en": "Supply Fan",
+                "sk": "Prívodný ventilátor"
+            },
+            "units": "%",
+            "min": 0,
+            "max": 100,
+            "getable": true,
+            "setable": false,
+            "uiComponent": "sensor",
+            "icon": "/assets/fan.svg",
+            "insights": true
+        },
+        "fan_speed_extract": {
+            "type": "number",
+            "title": {
+                "en": "Extract Fan",
+                "sk": "Odťahový ventilátor"
+            },
+            "units": "%",
+            "min": 0,
+            "max": 100,
+            "getable": true,
+            "setable": false,
+            "uiComponent": "sensor",
+            "icon": "/assets/fan.svg",
+            "insights": true
+        },
+        "measure_fan_speed": {
+            "type": "number",
+            "title": {
+                "en": "Fan speed",
+                "sk": "Otáčky ventilátora"
+            },
+            "units": "%",
+            "min": 0,
+            "max": 100,
+            "decimals": 0,
+            "getable": true,
+            "setable": false,
+            "uiComponent": null,
+            "insights": false
+        }
+    },
+    "drivers": [
+        {
+            "id": "flexit_nordic",
+            "name": {
+                "en": "Flexit Nordic CL3",
+                "sk": "Flexit Nordic CL3"
+            },
+            "class": "fan",
+            "platforms": [
+                "local"
+            ],
+            "connectivity": [
+                "lan"
+            ],
+            "images": {
+                "small": "/drivers/flexit_nordic/assets/images/small.png",
+                "large": "/drivers/flexit_nordic/assets/images/large.png"
+            },
+            "pair": [
+                {
+                    "id": "list_devices",
+                    "template": "list_devices",
+                    "navigation": {
+                        "next": "add_devices"
+                    }
+                },
+                {
+                    "id": "add_devices",
+                    "template": "add_devices"
+                }
+            ],
+            "capabilities": [
+                "flexit_mode",
+                "temp_supply",
+                "temp_extract",
+                "temp_exhaust",
+                "temp_outdoor",
+                "fan_speed_supply",
+                "fan_speed_extract",
+                "measure_fan_speed.supply",
+                "measure_fan_speed.extract",
+                "flexit_activity_connection",
+                "flexit_activity_away_homey_flow",
+                "flexit_activity_away_homey_control",
+                "flexit_activity_away_external",
+                "flexit_activity_home_homey_flow",
+                "flexit_activity_home_homey_control",
+                "flexit_activity_home_external",
+                "flexit_activity_high_homey_flow",
+                "flexit_activity_high_homey_control",
+                "flexit_activity_high_external",
+                "flexit_activity_cooker_hood_homey_flow",
+                "flexit_activity_cooker_hood_homey_control",
+                "flexit_activity_cooker_hood_external",
+                "flexit_activity_fireplace_homey_flow",
+                "flexit_activity_fireplace_homey_control",
+                "flexit_activity_fireplace_external"
+            ],
+            "capabilitiesOptions": {
+                "measure_fan_speed.supply": {
+                    "title": {
+                        "en": "Supply Fan",
+                        "sk": "Prívodný ventilátor"
+                    },
+                    "preventInsights": true,
+                    "preventTag": true
+                },
+                "measure_fan_speed.extract": {
+                    "title": {
+                        "en": "Extract Fan",
+                        "sk": "Odťahový ventilátor"
+                    },
+                    "preventInsights": true,
+                    "preventTag": true
+                },
+                "flexit_activity_connection": { "preventTag": true },
+                "flexit_activity_away_homey_flow": { "preventTag": true },
+                "flexit_activity_away_homey_control": { "preventTag": true },
+                "flexit_activity_away_external": { "preventTag": true },
+                "flexit_activity_home_homey_flow": { "preventTag": true },
+                "flexit_activity_home_homey_control": { "preventTag": true },
+                "flexit_activity_home_external": { "preventTag": true },
+                "flexit_activity_high_homey_flow": { "preventTag": true },
+                "flexit_activity_high_homey_control": { "preventTag": true },
+                "flexit_activity_high_external": { "preventTag": true },
+                "flexit_activity_cooker_hood_homey_flow": { "preventTag": true },
+                "flexit_activity_cooker_hood_homey_control": { "preventTag": true },
+                "flexit_activity_cooker_hood_external": { "preventTag": true },
+                "flexit_activity_fireplace_homey_flow": { "preventTag": true },
+                "flexit_activity_fireplace_homey_control": { "preventTag": true },
+                "flexit_activity_fireplace_external": { "preventTag": true }
+            },
+            "settings": [
+                {
+                    "type": "group",
+                    "label": {
+                        "en": "Connection Settings",
+                        "sk": "Nastavenia pripojenia"
+                    },
+                    "children": [
+                        {
+                            "id": "address",
+                            "type": "text",
+                            "label": {
+                                "en": "IP Address",
+                                "sk": "IP adresa"
+                            },
+                            "hint": {
+                                "en": "The IP address of your Flexit ventilation unit",
+                                "sk": "IP adresa vašej vetracej jednotky Flexit"
+                            },
+                            "value": "192.168.1.50"
+                        },
+                        {
+                            "id": "port",
+                            "type": "number",
+                            "label": {
+                                "en": "BACnet Port",
+                                "sk": "BACnet Port"
+                            },
+                            "hint": {
+                                "en": "UDP port for BACnet communication (default: 47808)",
+                                "sk": "UDP port pre BACnet komunikáciu (predvolený: 47808)"
+                            },
+                            "value": 47808,
+                            "min": 1,
+                            "max": 65535
+                        },
+                        {
+                            "id": "deviceId",
+                            "type": "number",
+                            "label": {
+                                "en": "Device ID",
+                                "sk": "ID zariadenia"
+                            },
+                            "hint": {
+                                "en": "BACnet Device ID (optional, usually auto-detected)",
+                                "sk": "BACnet ID zariadenia (voliteľné, zvyčajne automaticky detekované)"
+                            },
+                            "value": 0,
+                            "min": 0,
+                            "max": 4194303
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "name": "com.flexit.bacnet",
+  "version": "1.6.3",
+    "description": "Flexit Nordic CL3 BACnet integration for Homey Pro",
+    "main": "app.js",
+    "engines": {
+        "node": ">=18.16.0"
+    },
+    "scripts": {
+        "lint": "eslint .",
+        "build": "tsc",
+        "watch": "tsc --watch",
+        "test": "npm run build && node --test test/*.test.js",
+        "start": "homey app run"
+    },
+    "dependencies": {
+        "node-bacnet": "^0.2.4"
+    },
+    "overrides": {
+        "underscore": "1.13.8"
+    },
+    "devDependencies": {
+        "@tsconfig/node16": "^16.1.8",
+        "@types/node": "^20.0.0",
+        "@typescript-eslint/eslint-plugin": "^8.18.0",
+        "@typescript-eslint/parser": "^8.18.0",
+        "eslint": "^9.16.0",
+        "homey": "^3.0.0",
+        "homey-apps-sdk-v3-types": "^0.3.12",
+        "typescript": "^5.7.2"
+    }
+}

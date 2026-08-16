@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+	<!-- Flexit logo - exact style chevron arrows -->
+	<rect width="500" height="500" fill="white"/>
+	<!-- Red up chevron (supply air) -->
+	<path d="M125 325 L125 275 L50 275 L175 100 L300 275 L225 275 L225 325 L175 265 L125 325 Z" fill="#E63329"/>
+	<!-- Green down chevron (extract air) -->
+	<path d="M275 175 L275 225 L200 225 L325 400 L450 225 L375 225 L375 175 L325 235 L275 175 Z" fill="#00A650"/>
+</svg>

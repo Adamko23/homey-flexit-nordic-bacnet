@@ -1,0 +1,6 @@
+skoda-iv-charger-local/
+test/
+.npm-cache/
+.git/
+.github/
+*.log

@@ -1,0 +1,5 @@
+/env.json
+/node_modules/
+/.homeybuild/
+/.npm-cache/
+/skoda-iv-charger-local/

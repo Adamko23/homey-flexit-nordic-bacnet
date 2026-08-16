@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flexit diagnostika</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="/homey.js" data-origin="settings"></script>
+  </head>
+  <body>
+    <header class="homey-header page-header">
+      <p class="eyebrow">Flexit Nordic BACnet</p>
+      <h1 class="homey-title">Diagnostika</h1>
+      <p class="homey-subtitle">Stav pripojenia, dôležité zmeny a technický log aplikácie.</p>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Diagnostické sekcie">
+      <button class="tab is-active" id="tab-status" type="button" role="tab" aria-selected="true" aria-controls="panel-status" data-panel="panel-status">Stav</button>
+      <button class="tab" id="tab-changes" type="button" role="tab" aria-selected="false" aria-controls="panel-changes" data-panel="panel-changes" tabindex="-1">Zmeny</button>
+      <button class="tab" id="tab-log" type="button" role="tab" aria-selected="false" aria-controls="panel-log" data-panel="panel-log" tabindex="-1">Log</button>
+    </nav>
+
+    <main>
+      <div id="notice" class="notice" role="status" aria-live="polite">Načítavam aktuálny stav…</div>
+
+      <section id="panel-status" class="panel" role="tabpanel" aria-labelledby="tab-status">
+        <div id="status-content" class="status-list" aria-busy="true"></div>
+      </section>
+
+      <section id="panel-changes" class="panel" role="tabpanel" aria-labelledby="tab-changes" hidden>
+        <p class="panel-description">
+          Zobrazuje príkazy aj potvrdené zmeny programu vrátane zdroja. Pri externých zmenách vie
+          BACnet rozlíšiť Flexit od Homey, nie však panel, Flexit aplikáciu a interný plán medzi sebou.
+        </p>
+        <div id="changes-content" class="timeline"></div>
+      </section>
+
+      <section id="panel-log" class="panel" role="tabpanel" aria-labelledby="tab-log" hidden>
+        <div class="toolbar">
+          <p id="updated-at" class="updated-at">Zatiaľ neobnovené</p>
+          <div class="toolbar-actions">
+            <button id="refresh" class="homey-button-secondary" type="button">Obnoviť</button>
+            <button id="clear" class="homey-button-secondary danger" type="button">Vymazať log</button>
+          </div>
+        </div>
+        <div id="log-content" class="timeline"></div>
+      </section>
+    </main>
+
+    <script src="settings.js"></script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+{
+    "pair": {
+        "title": "Pridať Flexit Nordic",
+        "intro": "Zadajte IP adresu vašej jednotky Flexit Nordic CL3.",
+        "address": "IP Adresa",
+        "search": "Automaticky vyhľadať",
+        "connect": "Pripojiť a pridať",
+        "searching": "Vyhľadávam zariadenia...",
+        "found": "Nájdené zariadenie na __ip__",
+        "not_found": "Zariadenie sa nenašlo. Zadajte IP manuálne.",
+        "connecting": "Overujem pripojenie...",
+        "port": "BACnet Port (UDP)",
+        "deviceId": "Device ID (Voliteľné)"
+    }
+}

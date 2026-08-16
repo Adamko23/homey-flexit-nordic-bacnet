@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+	<!-- Flexit style chevrons for mode -->
+	<path d="M6 14 L6 12 L3 12 L8 5 L13 12 L10 12 L10 14 L8 12 L6 14 Z" fill="currentColor"/>
+	<path d="M14 10 L14 12 L11 12 L16 19 L21 12 L18 12 L18 10 L16 12 L14 10 Z" fill="currentColor"/>
+</svg>

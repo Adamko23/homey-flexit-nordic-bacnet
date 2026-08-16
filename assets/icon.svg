@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+	<!-- Flexit logo style - chevron arrows -->
+	<!-- Red up chevron -->
+	<path d="M25 65 L25 55 L10 55 L35 20 L60 55 L45 55 L45 65 L35 55 L25 65 Z" fill="currentColor"/>
+	<!-- Green down chevron -->
+	<path d="M55 35 L55 45 L40 45 L65 80 L90 45 L75 45 L75 35 L65 45 L55 35 Z" fill="currentColor"/>
+</svg>
