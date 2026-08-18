@@ -311,6 +311,15 @@ class FlexitDevice extends Homey.Device {
         requestedMode: mode,
         result: 'command_sent',
       });
+      // Confirm the result immediately so the device Timeline does not have to
+      // wait for the next scheduled 30-second poll.
+      try {
+        await this.pollDeviceData();
+      } catch (pollError) {
+        // The BACnet write already succeeded. Keep the audit request pending so
+        // a later scheduled poll can still attribute the confirmed mode.
+        this.log('Immediate mode confirmation poll failed:', pollError);
+      }
     } catch (err) {
       this.error('Failed to set ventilation mode:', err);
       this.modeAudit.fail(request.id);
@@ -451,7 +460,7 @@ class FlexitDevice extends Homey.Device {
                 : 'external_change',
               supersededRequestId: observation.supersededRequestId,
             });
-            if (observation.changed) {
+            if (observation.matchedRequest || observation.changed) {
               await this.recordModeTimelineActivity(modeStr, observation.source);
             }
           }

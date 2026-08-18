@@ -1,6 +1,6 @@
 {
     "name": "com.flexit.bacnet",
-  "version": "1.6.3",
+  "version": "1.7.0",
     "description": "Flexit Nordic CL3 BACnet integration for Homey Pro",
     "main": "app.js",
     "engines": {

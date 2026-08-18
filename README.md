@@ -20,7 +20,7 @@ The app uses UDP port `47808` by default. Reserving the ventilation unit's IP ad
 - Supply and extract fan speeds
 - Selectable Supply Fan or Extract Fan percentage as the Homey tile status indicator
 - Flow trigger, condition, and action cards for ventilation programs
-- Device Timeline entries showing confirmed program changes and whether the source was a Homey Flow, Homey device control, or an external Flexit-side change
+- Device Timeline entries showing program actions and whether the source was a Homey Flow, Homey device control, or an external Flexit-side change; Homey commands request an immediate confirmation poll and repeated selection of the current program is recorded too
 - Connection-loss hysteresis, BACnet client recovery, and automatic reconnection after LAN, Wi-Fi, or power interruptions
 - Persistent app diagnostics with status, changes, and technical log views
 
