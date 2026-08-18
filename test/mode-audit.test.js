@@ -57,3 +57,23 @@ test('failed commands are not later attributed to Homey', () => {
   assert.equal(tracker.observe('home', 'home', 2000), null);
   assert.equal(tracker.observe('home', 'away', 3000)?.source, 'external');
 });
+
+test('reselecting the current mode is still attributed to its Homey command', () => {
+  const tracker = new ModeAuditTracker();
+  const request = tracker.begin('home', 'home', {
+    source: 'homey_control',
+    sourceDetail: 'Capability flexit_mode',
+  }, 1000);
+
+  assert.deepEqual(tracker.observe('home', 'home', 2000), {
+    source: 'homey_control',
+    sourceDetail: 'Capability flexit_mode',
+    requestId: request.id,
+    requestedAt: request.requestedAt,
+    requestedMode: 'home',
+    previousMode: 'home',
+    actualMode: 'home',
+    changed: false,
+    matchedRequest: true,
+  });
+});

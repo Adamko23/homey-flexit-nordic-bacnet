@@ -29,7 +29,7 @@
         "large": "/assets/images/large.png"
     },
     "icon": "/assets/icon.svg",
-    "version": "1.6.3",
+    "version": "1.7.0",
     "brandColor": "#005691",
     "api": {
         "getDiagnostics": {
